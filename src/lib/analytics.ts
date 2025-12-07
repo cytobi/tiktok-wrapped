@@ -1,11 +1,12 @@
 export function trackEvent(name: string) {
-  if (typeof window !== "undefined" && window.sa_event) {
+  if (typeof window !== "undefined") {
     try {
-      window.sa_event(name);
-      window.plausible(name);
-      window.gtag("event", name);
+      // Google Analytics (if configured)
+      if (window.gtag) {
+        window.gtag("event", name);
+      }
     } catch (e) {
-      console.error(e);
+      console.error("Analytics error:", e);
     }
   }
 }

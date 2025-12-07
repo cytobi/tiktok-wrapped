@@ -91,10 +91,7 @@ function TikTokWrappedAppPage() {
             const creator = new WrappedCreator();
             if (startDate || endDate) {
               creator.setDateRange(startDate, endDate);
-              trackEvent("date_range_set", {
-                start: startDate?.toISOString(),
-                end: endDate?.toISOString(),
-              });
+              trackEvent("date_range_set");
             }
             let wrapped: Wrapped;
             try {
