@@ -23,7 +23,11 @@ export default class SharesStatistic extends Statistic<SharesStatisticResult> {
 
     const userActivity =
       this.wrapped.userData["Your Activity"] ?? this.wrapped.userData.Activity;
-    const sharedPosts = userActivity["Share History"].ShareHistoryList;
+    let sharedPosts = userActivity["Share History"].ShareHistoryList;
+    
+    // Apply date filtering
+    sharedPosts = this.filterByDateRange(sharedPosts || [], "Date");
+    
     const totalShares = sharedPosts?.length ?? 0;
     if (!sharedPosts) {
       return {

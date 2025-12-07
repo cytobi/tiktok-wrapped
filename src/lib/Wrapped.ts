@@ -91,8 +91,16 @@ export default class Wrapped {
   public spotifyPlayer: SpotifyFramePlayer | null = null;
   public demoMode = false;
   public possiblyEmptyExport = false;
+  public startDate?: Date;
+  public endDate?: Date;
 
-  constructor(public userData: TikTokUserData) {
+  constructor(
+    public userData: TikTokUserData,
+    startDate?: Date,
+    endDate?: Date
+  ) {
+    this.startDate = startDate;
+    this.endDate = endDate;
     const userActivity = userData["Your Activity"] ?? userData.Activity;
     const watchHistory =
       userActivity?.["Watch History"] ??

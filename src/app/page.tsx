@@ -71,7 +71,7 @@ function TikTokWrappedAppPage() {
 
       {page === "upload" && (
         <FileUpload
-          onFileSelect={async (file) => {
+          onFileSelect={async (file, startDate, endDate) => {
             setPage("loading");
             trackEvent("file_selected");
 
@@ -89,6 +89,13 @@ function TikTokWrappedAppPage() {
             }
 
             const creator = new WrappedCreator();
+            if (startDate || endDate) {
+              creator.setDateRange(startDate, endDate);
+              trackEvent("date_range_set", {
+                start: startDate?.toISOString(),
+                end: endDate?.toISOString(),
+              });
+            }
             let wrapped: Wrapped;
             try {
               wrapped = await creator.fromFile(file);

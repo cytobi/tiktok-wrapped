@@ -8,7 +8,12 @@ export default class VideoAmountWatchedStatistic extends Statistic<number> {
       this.wrapped.userData["Your Activity"] ?? this.wrapped.userData.Activity;
     const watchHistory =
       userActivity["Watch History"] ?? userActivity["Video Browsing History"];
-    return watchHistory.VideoList?.length ?? 0;
+    let videoList = watchHistory.VideoList ?? [];
+    
+    // Apply date filtering
+    videoList = this.filterByDateRange(videoList, "Date");
+    
+    return videoList.length;
   }
 
   getDefaultValue(): number {

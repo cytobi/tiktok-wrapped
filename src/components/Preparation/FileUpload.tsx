@@ -6,8 +6,14 @@ import WrappedContainer from "../Wrapped/WrappedContainer";
 import Serif from "../Serif";
 import InfoText from "../Wrapped/InfoText";
 
-function FileUpload({ onFileSelect }: { onFileSelect: (file: File) => void }) {
+function FileUpload({
+  onFileSelect,
+}: {
+  onFileSelect: (file: File, startDate?: Date, endDate?: Date) => void;
+}) {
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const [startDate, setStartDate] = React.useState<string>("");
+  const [endDate, setEndDate] = React.useState<string>("");
 
   return (
     <WrappedContainer>
@@ -30,12 +36,42 @@ function FileUpload({ onFileSelect }: { onFileSelect: (file: File) => void }) {
           on how to verify this, look at the FAQ section on the home page.
         </InfoText>
 
+        <div className="mt-8 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-black mb-2">
+              Start Date (Optional)
+            </label>
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="w-full px-4 py-2 bg-white text-black rounded-lg border border-brand-light/20 focus:border-brand-light focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-black mb-2">
+              End Date (Optional)
+            </label>
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="w-full px-4 py-2 bg-white text-black rounded-lg border border-brand-light/20 focus:border-brand-light focus:outline-none"
+            />
+          </div>
+
+          <InfoText className="text-xs">
+            Leave dates empty to include all data
+          </InfoText>
+        </div>
+
         <label htmlFor="file-upload">
           <Button
             onClick={() => {
               inputRef.current?.click();
             }}
-            className="mt-6 w-full"
+            className="mt-8 w-full"
           >
             <File size={16} className="mr-2" />
             Select file
@@ -49,7 +85,9 @@ function FileUpload({ onFileSelect }: { onFileSelect: (file: File) => void }) {
           ref={inputRef}
           onChange={(e) => {
             if (e.target.files) {
-              onFileSelect(e.target.files[0]);
+              const dateStart = startDate ? new Date(startDate) : undefined;
+              const dateEnd = endDate ? new Date(endDate) : undefined;
+              onFileSelect(e.target.files[0], dateStart, dateEnd);
             }
           }}
         />

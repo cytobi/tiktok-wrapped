@@ -5,6 +5,14 @@ import * as Sentry from "@sentry/nextjs";
 
 export default class WrappedCreator {
   isTextExport = false;
+  private startDate?: Date;
+  private endDate?: Date;
+
+  setDateRange(startDate?: Date, endDate?: Date): this {
+    this.startDate = startDate;
+    this.endDate = endDate;
+    return this;
+  }
 
   fromFile(file: File): Promise<Wrapped> {
     return new Promise((resolve, reject) => {
@@ -45,7 +53,7 @@ export default class WrappedCreator {
             const content = this.parseJson(e.target.result as string);
             const userData = content as TikTokUserData;
             this.investigateSchema(userData);
-            resolve(new Wrapped(userData));
+            resolve(new Wrapped(userData, this.startDate, this.endDate));
           } catch (e) {
             Sentry.captureException(new Error("Cannot read JSON file"), {
               extra: {
@@ -79,7 +87,7 @@ export default class WrappedCreator {
       const content = this.parseJson(jsonContent as string);
       const userData = content as TikTokUserData;
       this.investigateSchema(userData);
-      return new Wrapped(userData);
+      return new Wrapped(userData, this.startDate, this.endDate);
     } catch (e) {
       Sentry.captureException(new Error("Cannot read ZIP file"), {
         extra: {
@@ -100,7 +108,7 @@ export default class WrappedCreator {
   }
 
   forDemoMode(): Wrapped {
-    const wrapped = new Wrapped({} as any);
+    const wrapped = new Wrapped({} as any, this.startDate, this.endDate);
     wrapped.demoMode = true;
     return wrapped;
   }

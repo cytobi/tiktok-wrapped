@@ -20,7 +20,10 @@ export default class LiveStatistic extends Statistic<LiveStatisticResult> {
       };
     }
 
-    const livePosts = Object.values(livePostsMap);
+    let livePosts = Object.values(livePostsMap);
+    
+    // Apply date filtering to live posts (uses "WatchTime" field)
+    livePosts = this.filterByDateRange(livePosts, "WatchTime");
 
     return {
       totalLiveViewed: livePosts.length,

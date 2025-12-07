@@ -17,7 +17,11 @@ export default class CommentsStatistic extends Statistic<CommentsStatisticResult
     let totalCommentLength = 0;
     let emojiMap: Map<string, number> = new Map<string, number>();
 
-    const commentList = this.wrapped.userData.Comment.Comments.CommentsList;
+    let commentList = this.wrapped.userData.Comment.Comments.CommentsList;
+    
+    // Apply date filtering (comments use lowercase "date")
+    commentList = this.filterByDateRange(commentList || [], "date");
+    
     if (!commentList) {
       return {
         totalComments: 0,

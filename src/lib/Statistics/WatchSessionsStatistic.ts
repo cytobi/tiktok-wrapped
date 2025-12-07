@@ -43,9 +43,12 @@ export default class WatchSessionsStatistic extends Statistic<WatchSessionsStati
       this.wrapped.userData["Your Activity"] ?? this.wrapped.userData.Activity;
     const watchHistory =
       userActivity["Watch History"] ?? userActivity["Video Browsing History"];
-    const videoList = watchHistory.VideoList?.sort((a, b) => {
+    let videoList = watchHistory.VideoList?.sort((a, b) => {
       return new Date(a.Date).getTime() - new Date(b.Date).getTime();
     });
+
+    // Apply date filtering
+    videoList = this.filterByDateRange(videoList || [], "Date");
     if (!videoList) {
       return {
         totalWatchTimeSec: 0,

@@ -22,7 +22,11 @@ export default class LikesStatistic extends Statistic<LikesStatisticResult> {
     const likeList =
       this.wrapped.userData["Likes and Favorites"]?.["Like List"] ??
       userActivity["Like List"];
-    const likedPosts = likeList.ItemFavoriteList?.reverse();
+    let likedPosts = likeList.ItemFavoriteList?.reverse();
+    
+    // Apply date filtering
+    likedPosts = this.filterByDateRange(likedPosts || [], "date");
+    
     const totalLikes = likedPosts?.length ?? 0;
     if (!likedPosts) {
       return {
